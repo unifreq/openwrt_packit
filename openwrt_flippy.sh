@@ -33,7 +33,7 @@ SAVE_OPENWRT_ROOTFS_VALUE="true"
 
 # List of all supported devices
 PACKAGE_OPENWRT=(
-    "ak88" "e52c" "e54c" "h88k" "h88k-v3" "rock5b" "rock5c"
+    "ak88" "e52c" "e54c" "e54c-dsa" "h88k" "h88k-v3" "rock5b" "rock5c"
     "100ask-dshanpi-a1" "e20c" "e24c" "h28k" "h66k" "h68k" "h69k" "h69k-max" "ht2"
     "jp-tvbox" "watermelon-pi" "yixun-rs6pro" "zcube1-max"
     "cm3" "e25" "photonicat" "r66s" "r68s" "rk3399" "xylink-xr3528"
@@ -44,7 +44,7 @@ PACKAGE_OPENWRT=(
     "diy"
 )
 # Devices using the [ rk3588 ] kernel
-PACKAGE_OPENWRT_RK3588=("ak88" "e52c" "e54c" "h88k" "h88k-v3" "rock5b" "rock5c")
+PACKAGE_OPENWRT_RK3588=("ak88" "e52c" "e54c" "e54c-dsa" "h88k" "h88k-v3" "rock5b" "rock5c")
 # Devices using the [ rk35xx ] kernel
 PACKAGE_OPENWRT_RK35XX=(
     "100ask-dshanpi-a1" "e20c" "e24c" "h28k" "h66k" "h68k" "h69k" "h69k-max" "ht2"
@@ -606,6 +606,7 @@ EOF
                         e25)                [[ -f "${SCRIPT_E25}" ]]             && sudo ./${SCRIPT_E25} ;;
                         e52c)               [[ -f "${SCRIPT_E52C}" ]]            && sudo ./${SCRIPT_E52C} ;;
                         e54c)               [[ -f "${SCRIPT_E54C}" ]]            && sudo ./${SCRIPT_E54C} ;;
+                        e54c-dsa)           [[ -f "${SCRIPT_E54C}" ]]            && sudo ./${SCRIPT_E54C} "dsa";;
                         h28k)               [[ -f "${SCRIPT_H28K}" ]]            && sudo ./${SCRIPT_H28K} ;;
                         h66k)               [[ -f "${SCRIPT_H66K}" ]]            && sudo ./${SCRIPT_H66K} ;;
                         h68k)               [[ -f "${SCRIPT_H68K}" ]]            && sudo ./${SCRIPT_H68K} ;;
