@@ -38,9 +38,9 @@ echo "Use $OPWRT_ROOTFS_GZ as openwrt rootfs!"
 
 # Target Image
 if [ "$SUBVER" == "dsa" ];then
-    TGT_IMG="${WORK_DIR}/openwrt_${SOC}_${BOARD}_${OPENWRT_VER}_k${KERNEL_VERSION}-${SUBVER}.img"
-else
     TGT_IMG="${WORK_DIR}/openwrt_${SOC}_${BOARD}_${OPENWRT_VER}_k${KERNEL_VERSION}.img"
+else
+    TGT_IMG="${WORK_DIR}/openwrt_${SOC}_${BOARD}_${OPENWRT_VER}_k${KERNEL_VERSION}${SUBVER}.img"
 fi
 
 # patches、scripts
