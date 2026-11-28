@@ -62,13 +62,19 @@ LAN_MAC=$(generate_mac)
 WAN_MAC=$(macaddr_add $LAN_MAC +1)
 
 case "$(board_name)" in
-   radxa,e54c) ucidef_add_switch "switch0" "0:lan" "1:lan" "2:lan" "3:wan" "6t@eth0"
-               ucidef_set_interface_macaddr "lan" $LAN_MAC
-	       ucidef_set_interface_macaddr "wan" $WAN_MAC
-               ;;
-            *) ucidef_set_interface_lan "eth0"
-               ucidef_set_interface_macaddr "lan" $LAN_MAC
-               ;;
+   radxa,e54c)
+       ucidef_add_switch "switch0" "0:lan" "1:lan" "2:lan" "3:wan" "6t@eth0"
+       ucidef_set_interface_macaddr "lan" $LAN_MAC
+       ucidef_set_interface_macaddr "wan" $WAN_MAC
+       ;;
+   radxa,e54c-dsa)
+       ucidef_set_interfaces_lan_wan "eth0p0 eth0p1 eth0p2" "eth0p3"
+       ucidef_set_interface_macaddr "lan" $LAN_MAC
+       ucidef_set_interface_macaddr "wan" $WAN_MAC
+       ;;
+   *) ucidef_set_interface_lan "eth0"
+      ucidef_set_interface_macaddr "lan" $LAN_MAC
+      ;;
 esac
 
 board_config_flush

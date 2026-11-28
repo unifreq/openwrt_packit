@@ -257,7 +257,7 @@ sub get_ethlist() {
     } elsif($board =~ m/NLnet Watermelon Pi/i) {
 	return reverse sort (</sys/class/net/e[tn]*>);
     } elsif($board =~ m/Radxa E54C/i) {
-	return reverse sort (</sys/class/net/eth0\.?>);
+	return reverse sort (</sys/class/net/eth0[\.p]?>);
     } else {
      	return sort (</sys/class/net/e[tn]*>);   
     }

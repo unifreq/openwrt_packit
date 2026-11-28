@@ -1,4 +1,6 @@
 #!/bin/bash
+# 2026-11-28: 新增 DSA 变种(采用 rtl8365mb dsa 驱动), $1 填 dsa 时生效
+#             否则采用 openwrt rtl8367rb switch 驱动
 
 echo "========================= begin $0 ================="
 source make.env
@@ -9,6 +11,7 @@ PLATFORM=rockchip
 SOC=rk3588s
 BOARD=e54c
 SUBVER=$1
+[ "$SUBVER" == "dsa" ] && BOARD=e54c-dsa
 
 if [ -n "$RK3588_KERNEL_VERSION" ];then
     # lock the kernel version
@@ -34,7 +37,11 @@ check_file ${OPWRT_ROOTFS_GZ}
 echo "Use $OPWRT_ROOTFS_GZ as openwrt rootfs!"
 
 # Target Image
-TGT_IMG="${WORK_DIR}/openwrt_${SOC}_${BOARD}_${OPENWRT_VER}_k${KERNEL_VERSION}${SUBVER}.img"
+if [ "$SUBVER" == "dsa" ];then
+    TGT_IMG="${WORK_DIR}/openwrt_${SOC}_${BOARD}_${OPENWRT_VER}_k${KERNEL_VERSION}-${SUBVER}.img"
+else
+    TGT_IMG="${WORK_DIR}/openwrt_${SOC}_${BOARD}_${OPENWRT_VER}_k${KERNEL_VERSION}.img"
+fi
 
 # patches、scripts
 ####################################################################
@@ -134,6 +141,10 @@ extract_rockchip_boot_files
 
 echo "修改引导分区相关配置 ... "
 cd $TGT_BOOT
+# dsa 变种
+if [ "$BOARD" == "e54c-dsa" ];then
+     sed -e 's/rk3588s-radxa-e54c.dtb/rk3588s-radxa-e54c-dsa.dtb/' -i armbianEnv.txt
+fi
 sed -e '/rootdev=/d' -i armbianEnv.txt
 sed -e '/rootfstype=/d' -i armbianEnv.txt
 sed -e '/rootflags=/d' -i armbianEnv.txt
@@ -142,6 +153,7 @@ rootdev=UUID=${ROOTFS_UUID}
 rootfstype=btrfs
 rootflags=compress=zstd:${ZSTD_LEVEL}
 EOF
+
 echo "armbianEnv.txt -->"
 echo "==============================================================================="
 cat armbianEnv.txt

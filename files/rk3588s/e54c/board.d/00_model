@@ -5,8 +5,17 @@
 
 board_config_update
 
-ucidef_set_board_id "radxa,e54c"
-ucidef_set_model_name "Radxa E54C"
+model=$(cat /proc/device-tree/model | tr -d "\000")
+case "${model}" in
+  "Radxa E54C"|"Radxa E54C V1.0")
+     ucidef_set_model_name "Radxa E54C"
+     ucidef_set_board_id "radxa,e54c"
+     ;;
+  "Radxa E54C (DSA)")
+     ucidef_set_model_name "Radxa E54C (DSA)"
+     ucidef_set_board_id "radxa,e54c-dsa"
+     ;;
+esac
 
 board_config_flush
 
