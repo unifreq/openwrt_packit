@@ -2,8 +2,9 @@
 #
 # Please edit /boot/armbianEnv.txt to set supported parameters
 #
+# load addr = 108MB
+setenv load_addr "0x06c00000"
 
-setenv load_addr "0x9000000"
 setenv overlay_error "false"
 # default values
 setenv rootdev "/dev/mmcblk0p1"
@@ -73,4 +74,4 @@ fi
 booti ${kernel_addr_r} ${ramdisk_addr_r} ${fdt_addr_r}
 
 # Recompile with:
-# mkimage -C none -A arm -T script -n 'flatmax load script' -d /boot/boot.cmd /boot/boot.scr
+# mkimage -C none -A arm -T script -n 'flatmax load script' -d boot.cmd boot.scr
